@@ -10,6 +10,8 @@ import ProfilePage from './components/ProfilePage';
 import DeveloperDashboard from './components/DeveloperDashboard';
 import { Property, LatLng, VerificationStatus } from './types';
 import { EyeSlashIcon } from './components/icons';
+import Chatbot from './components/Chatbot/Chatbot';
+
 
 // Some initial dummy data for demonstration with real LatLng for Narhe, Pune
 const initialProperties: Property[] = [
@@ -292,6 +294,7 @@ const App: React.FC = () => {
         onAddProperty={handleAddProperty}
         currentUser={currentUser}
       />
+      <Chatbot currentUserId={currentUser} />
     </main>
   );
 };

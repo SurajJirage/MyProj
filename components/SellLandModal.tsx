@@ -1,9 +1,8 @@
-
 import React, { useState, useCallback, useEffect } from 'react';
 import { Property, LatLng } from '../types';
 import MapComponent from './MapComponent';
 import { CloseIcon, SparklesIcon } from './icons';
-import { generateDescription } from '../services/geminiService';
+// import { generateDescription } from '../services/geminiService'; // ❌ Commented: Gemini service disabled for now
 
 interface SellLandModalProps {
   isOpen: boolean;
@@ -27,7 +26,6 @@ const FileInput = ({ label, id, onChange, fileName, required = false }: { label:
   </div>
 );
 
-
 const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddProperty, currentUser }) => {
   const [ownerContact, setOwnerContact] = useState('');
   const [marketValue, setMarketValue] = useState('');
@@ -41,12 +39,11 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
   const [saleDeedFile, setSaleDeedFile] = useState('');
   const [taxReceiptFile, setTaxReceiptFile] = useState('');
   const [encumbranceCertificateFile, setEncumbranceCertificateFile] = useState('');
-  
+
   // State for location search
   const [locationSearch, setLocationSearch] = useState('');
   const [isSearchingLocation, setIsSearchingLocation] = useState(false);
   const [mapCenter, setMapCenter] = useState<LatLng | undefined>(undefined);
-
 
   const handleFileChange = (setter: React.Dispatch<React.SetStateAction<string>>) => (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -102,7 +99,9 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
     });
     handleClose();
   };
-  
+
+  // ❌ Commented out Gemini description generation
+  /*
   const handleGenerateDescription = async () => {
       if(!keywords || !marketValue || !surveyNumber) {
           alert("Please provide Survey Number, Market Value, and Property Highlights to generate a description.");
@@ -113,6 +112,7 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
       setDescription(generatedText);
       setIsGenerating(false);
   }
+  */
 
   const handleLocationSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,26 +120,23 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
 
     setIsSearchingLocation(true);
     try {
-      // Using OpenStreetMap's Nominatim API - it's free but has usage policies.
-      // For a production app, consider a dedicated geocoding service.
       const response = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(locationSearch)}&format=json&limit=1&countrycodes=in`);
       if (!response.ok) throw new Error('Network response was not ok');
-      
+
       const data = await response.json();
       if (data && data.length > 0) {
         const { lat, lon } = data[0];
         setMapCenter({ lat: parseFloat(lat), lng: parseFloat(lon) });
       } else {
-        alert(`Location "${locationSearch}" not found. Please try a different or more specific query.`);
+        alert(`Location "${locationSearch}" not found. Please try again.`);
       }
     } catch (error) {
       console.error("Error fetching location:", error);
-      alert("An error occurred while searching for the location. Please check your connection and try again.");
+      alert("Error while searching for the location. Please check your connection and try again.");
     } finally {
       setIsSearchingLocation(false);
     }
   };
-
 
   if (!isOpen) return null;
 
@@ -189,10 +186,10 @@ const SellLandModal: React.FC<SellLandModalProps> = ({ isOpen, onClose, onAddPro
               <label htmlFor="description" className="block text-sm font-medium text-slate-300">Official Description</label>
               <div className="relative">
                 <textarea id="description" value={description} onChange={e => setDescription(e.target.value)} required rows={4} className="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500"></textarea>
-                <button type="button" onClick={handleGenerateDescription} disabled={isGenerating || !process.env.API_KEY} className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 bg-teal-500 text-white text-xs font-semibold rounded hover:bg-teal-600 disabled:bg-slate-500 disabled:cursor-not-allowed transition-colors">
+                {/* <button type="button" onClick={handleGenerateDescription} disabled={isGenerating || !process.env.API_KEY} className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 bg-teal-500 text-white text-xs font-semibold rounded hover:bg-teal-600 disabled:bg-slate-500 disabled:cursor-not-allowed transition-colors">
                     <SparklesIcon className="w-4 h-4" />
                     {isGenerating ? 'Generating...' : 'Generate with AI'}
-                </button>
+                </button> */}
               </div>
             </div>
           </form>

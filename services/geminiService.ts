@@ -1,4 +1,4 @@
-
+/*** 
 import { GoogleGenAI } from "@google/genai";
 
 if (!process.env.API_KEY) {
@@ -38,3 +38,4 @@ export const generateDescription = async (keywords: string, marketValue: string,
     return "Failed to generate description due to an API error. Please try again later.";
   }
 };
+***/
